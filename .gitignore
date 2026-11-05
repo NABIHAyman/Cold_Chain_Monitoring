@@ -1,0 +1,15 @@
+# Environnements virtuels
+.venv/
+venv/
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers PyCharm et cache Python
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+
+# Documents de travail
+*.docx
