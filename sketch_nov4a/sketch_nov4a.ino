@@ -7,7 +7,7 @@
 // Bibliothèque pour communiquer avec le bus propriétaire du capteur DHT
 #include <DHT.h>
  
-// On définit le matériel : Broche D1 (GPIO16) et modèle DHT11
+// On définit le matériel : Broche D1 (GPIO5) et modèle DHT11
 #define DHTPIN D1
 #define DHTTYPE DHT11
 

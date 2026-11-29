@@ -1,15 +1,35 @@
-# Environnements virtuels
+# --- Bytecode & caches Python ---
+# Dossiers de cache et fichiers compilés générés automatiquement par Python
+__pycache__/
+*.py[cod]
+
+# --- Environnements virtuels ---
+# Dossiers contenant les dépendances isolées du projet (à réinstaller via requirements.txt)
 .venv/
 venv/
+env/
 
-# Base de données locale
-db.sqlite3
-
-# Fichiers PyCharm et cache Python
+# --- Éditeurs & IDE ---
+# Fichiers de configuration locale de PyCharm / JetBrains
 .idea/
-__pycache__/
-*.pyc
-*.pyo
 
-# Documents de travail
+# --- Base de données locale ---
+# Base SQLite de développement (contient des données locales à ne pas versionner)
+*.sqlite3
+
+# --- Variables d'environnement & secrets ---
+# Fichiers contenant les clés API, mots de passe et SECRET_KEY (ne jamais publier)
+.env
+.env.*
+# Exception : on conserve le fichier modèle sans valeurs sensibles pour l'équipe
+!.env.example
+
+# --- Fichiers générés & médias (Django) ---
+# Fichiers téléversés par les utilisateurs en développement
+media/
+# Fichiers statiques collectés pour la production via `collectstatic`
+staticfiles/
+
+# --- Documents & exports ---
+# Fichiers Word générés ou temporaires à ignorer
 *.docx
