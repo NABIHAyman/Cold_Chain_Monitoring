@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Cold Chain — Dashboard MQTT</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .cards { display: flex; gap: 16px; margin-bottom: 24px; }
+    .card { flex: 1; padding: 20px; border: 1px solid #ddd; border-radius: 8px; text-align: center; }
+    .value { font-size: 2rem; font-weight: bold; }
+    button { padding: 10px 20px; font-size: 1rem; margin-right: 8px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard IoT (MQTT)</h1>
+
+  <div class="cards">
+    <div class="card"><div>Température</div><div id="temp" class="value">-- °C</div></div>
+    <div class="card"><div>Humidité</div><div id="hum" class="value">-- %</div></div>
+  </div>
+
+  <div>
+    <button onclick="sendLed('ON')">LED ON</button>
+    <button onclick="sendLed('OFF')">LED OFF</button>
+    <span id="led-status"></span>
+  </div>
+
+  <table>
+    <thead><tr><th>ID</th><th>Température (°C)</th><th>Humidité (%)</th><th>Date</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    async function refreshData() {
+      const res = await fetch("/list/");
+      const json = await res.json();
+      const items = json.data || [];
+      if (items.length > 0) {
+        const last = items[items.length - 1];
+        document.getElementById("temp").textContent = last.temperature + " °C";
+        document.getElementById("hum").textContent = last.humidity + " %";
+      }
+      document.getElementById("rows").innerHTML = items.slice(-10).reverse().map(m =>
+        `<tr><td>${m.id}</td><td>${m.temperature}</td><td>${m.humidity}</td><td>${m.date}</td></tr>`
+      ).join("");
+    }
+
+    async function sendLed(state) {
+      const res = await fetch("/led/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state })
+      });
+      if (res.ok) document.getElementById("led-status").textContent = "Commande envoyée : " + state;
+    }
+
+    refreshData();
+    setInterval(refreshData, 3000);
+  </script>
+</body>
+</html>
